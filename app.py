@@ -1,6 +1,7 @@
 import streamlit as st
 import pdfplumber
 import yake
+from streamlit_mermaid import st_mermaid
 
 st.title("AI Mindmap Generator")
 
@@ -23,7 +24,19 @@ if uploaded_file:
 
     keywords = kw_extractor.extract_keywords(text)
 
+    keyword_list = []
+
     st.subheader("Important Keywords")
 
     for keyword in keywords[:10]:
         st.write(keyword[0])
+        keyword_list.append(keyword[0])
+
+    mermaid_code = "mindmap\n  root((Main Topic))\n"
+
+    for word in keyword_list:
+        mermaid_code += f"    {word}\n"
+
+    st.subheader("Generated Mindmap")
+
+    st_mermaid(mermaid_code)
