@@ -3,7 +3,7 @@ import pdfplumber
 import yake
 from streamlit_mermaid import st_mermaid
 
-st.title("AI Mindmap Generator")
+st.title("MindMesh AI")
 
 uploaded_file = st.file_uploader("Upload a PDF", type="pdf")
 
